@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4e8b, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    width: 80px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+#question {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+#final {
+    font-size: 35px;
+    margin-top: 20px;
+}
+
+.heart {
+    position: absolute;
+    font-size: 25px;
+    animation: float 5s linear;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="question"></div>
+
+    <input type="number" id="answer">
+    <button onclick="submitAnswer()">Submit</button>
+
+    <div id="final"></div>
+</div>
+
+<!-- Background Music -->
+<audio id="loveSong" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let a, b;
+
+function newQuestion() {
+    a = Math.floor(Math.random() * 10) + 1;
+    b = Math.floor(Math.random() * 10) + 1;
+    document.getElementById("question").innerHTML =
+        "Solve: " + a + " + " + b + " ?";
+}
+
+newQuestion();
+
+function submitAnswer() {
+    document.getElementById("final").innerHTML =
+        "Can you be my Valentine? ❤️";
+
+    // Play music
+    document.getElementById("loveSong").play();
+
+    startHearts();
+}
+
+function startHearts() {
+    let interval = setInterval(createHeart, 200);
+
+    setTimeout(() => {
+        clearInterval(interval);
+
+        setTimeout(() => {
+            startHearts();
+        }, 30);
+
+    }, 5000);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
